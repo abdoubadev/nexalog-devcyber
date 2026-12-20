@@ -215,6 +215,9 @@ def detail(shipment_id):
         shipment = cur.fetchone()
     if not shipment:
         abort(404)
+    if session.get("role") != "admin" and shipment["owner_id"] != session.get("uid"):
+        app.logger.warning("ACCESS_DENIED user_id=%s shipment=%s ip=%s", session.get("uid"), shipment_id, request.remote_addr)
+        abort(404)
     return render_template_string(TEMPLATE, view="detail", shipment=shipment)
 
 @app.post("/shipments")
