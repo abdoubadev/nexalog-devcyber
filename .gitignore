@@ -1,0 +1,11 @@
+﻿.env
+.env.*
+*.key
+*.pem
+*.pfx
+db-password
+secret-key
+__pycache__/
+.venv/
+*.log
+*.deb
