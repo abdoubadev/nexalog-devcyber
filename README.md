@@ -2,22 +2,7 @@
 
 NexaTrack - Application logistique Flask et PostgreSQL dans une infrastructure segmentee et securisee.
 
-
-
-\# Nexalog Solutions — Projet fil rouge DevCyber
-
-
-
 \## Architecture, développement et sécurisation d'un système d'information
-
-
-
-\*\*Auteur : Abdou BA\*\*  
-
-\*\*Formation : Simplon — DevCyber\*\*  
-
-\*\*Projet : Décembre 2026\*\*
-
 
 
 !\[Python](https://img.shields.io/badge/Python-3776AB?logo=python\&logoColor=white)
@@ -35,9 +20,7 @@ NexaTrack - Application logistique Flask et PostgreSQL dans une infrastructure s
 !\[QA](https://img.shields.io/badge/QA-Security\_Testing-blue)
 
 
-
 \## 1. Présentation du projet
-
 
 
 Nexalog Solutions est une entreprise fictive spécialisée
