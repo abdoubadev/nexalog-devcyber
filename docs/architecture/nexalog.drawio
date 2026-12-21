@@ -1,0 +1,625 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.0" compressed="false">
+  <diagram id="topo" name="01 — Architecture réseau">
+    <mxGraphModel dx="1600" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="" style="rounded=0;arcSize=0;whiteSpace=wrap;html=0;fillColor=#16304B;strokeColor=#16304B;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1600" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="01  ARCHITECTURE LOGIQUE" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#A9D7EF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="13" width="1500" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="NEXALOG SOLUTIONS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=34;fontColor=#FFFFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="37" width="1500" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="nexalog.test  /  Infrastructure virtualisée VMware Workstation  /  Version 0.9.1 — état documenté" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#D6E7F5;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1500" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="wan" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#FFF4E4;strokeColor=#D9A15E;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="155" width="445" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="WAN — VMware NAT" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1128" y="165" width="419" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="Sortie Internet temporaire à supprimer" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1128" y="201" width="419" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" value="" style="rounded=1;arcSize=16;whiteSpace=wrap;html=0;fillColor=#E6EFF7;strokeColor=#42779C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="151" width="630" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="t9" value="pfSense — filtrage inter-zones" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="433" y="161" width="604" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t10" value="6 réseaux internes + WAN • passerelle .1 par zone" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="433" y="197" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t11" value="Refus par défaut • flux nécessaires • journalisation" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="433" y="221" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#A45B0B;dashed=1;endArrow=none;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="wan" target="fw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" value="LABORATOIRE CLOISONNÉ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="343" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="t14" value="6 zones • 7 VM internes + pfSense" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="207" width="343" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t15" value="Objectif : accès Internet désactivé" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#A45B0B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="236" width="343" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt" value="" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fillColor=#E6F1FB;strokeColor=#236AA6;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="38" y="360" width="321" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="" style="rounded=1;arcSize=19;whiteSpace=wrap;html=0;fillColor=#1D5785;strokeColor=#1D5785;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="360" width="321" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="t18" value="MANAGEMENT" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#FFFFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="370" width="289" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="t19" value="10.10.60.0/24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#FFFFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="403" width="289" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t20" value="Passerelle : 10.10.60.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#D8E9F7;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="427" width="289" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="host" value="" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#84AFD0;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="52" y="465" width="293" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="t22" value="POSTE ADMINISTRATEUR" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="64" y="470" width="269" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t23" value="10.10.60.2 • PC physique" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="64" y="498" width="269" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="adm" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=0;fillColor=#163C61;strokeColor=#163C61;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="52" y="585" width="293" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="t25" value="BASTION GUACAMOLE" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#FFFFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="597" width="265" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t26" value="NXL-ADM-01" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#FFFFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="630" width="271" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t27" value="10.10.60.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#B3DFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="662" width="271" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t28" value="Debian • Docker / guacd / PostgreSQL" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#FFFFFF;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="696" width="265" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t29" value="Contrôle d’accès et traçabilité" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#FFFFFF;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="721" width="265" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t30" value="Mini-SOC et copies de sauvegarde" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#FFFFFF;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="746" width="265" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t31" value="SSH / RDP → cibles (voir onglet 2)" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#C0E4FF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="66" y="772" width="265" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t32" value="HTTPS TCP 443" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="64" y="548" width="128" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#176B9C;dashed=0;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="host" target="adm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="198" y="564" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e34" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#788A99;dashed=0;endArrow=none;endFill=1;exitX=0.05;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fw" target="mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone0" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#E6F3F8;strokeColor=#7CA9BB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="372" y="360" width="228" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="t36" value="USERS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="384" y="370" width="204" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="t37" value="10.10.10.0/24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="384" y="404" width="204" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t38" value="Passerelle : 10.10.10.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="384" y="428" width="204" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="n39" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#7CA9BB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="382" y="465" width="208" height="338" as="geometry" />
+        </mxCell>
+        <mxCell id="t40" value="NXL-PC-01" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="391" y="476" width="190" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t41" value="10.10.10.110" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="391" y="507" width="190" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t42" value="Windows 11 • domaine AD" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="391" y="542" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t43" value="DHCP / Thunderbird" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="391" y="570" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t44" value="Navigateur / NexaTrack" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="391" y="598" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t45" value="RDP local activé" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="391" y="626" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t46" value="RDP via bastion : à valider" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#A45B0B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="391" y="654" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e47" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#788A99;dashed=0;endArrow=none;endFill=1;exitX=0.18;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fw" target="zone0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone1" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#EAF1FA;strokeColor=#8BAAC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="612" y="360" width="228" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="t49" value="SERVERS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="624" y="370" width="204" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="t50" value="10.10.20.0/24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="624" y="404" width="204" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t51" value="Passerelle : 10.10.20.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="624" y="428" width="204" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="n52" value="" style="rounded=1;arcSize=9;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#8BAAC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="622" y="465" width="208" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="t53" value="NXL-DC-01" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="476" width="190" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t54" value="10.10.20.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="507" width="190" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t55" value="Windows Server / AD DS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="542" width="190" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t56" value="DNS / DHCP / GPO" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="567" width="190" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="n57" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#8BAAC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="622" y="635" width="208" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="t58" value="NXL-MAIL-01" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="645" width="190" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="t59" value="10.10.20.20" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="676" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t60" value="Debian • Postfix" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="709" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t61" value="Dovecot • Maildir" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="732" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t62" value="SMTP 587 / IMAPS 993" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="631" y="755" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e63" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#788A99;dashed=0;endArrow=none;endFill=1;exitX=0.37;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fw" target="zone1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone2" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#E9F5F0;strokeColor=#7CB49A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="852" y="360" width="228" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="t65" value="DMZ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="864" y="370" width="204" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="t66" value="10.10.30.0/24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="864" y="404" width="204" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t67" value="Passerelle : 10.10.30.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="864" y="428" width="204" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="n68" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#7CB49A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="862" y="465" width="208" height="338" as="geometry" />
+        </mxCell>
+        <mxCell id="t69" value="NXL-WEB-01" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="871" y="476" width="190" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t70" value="10.10.30.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="871" y="507" width="190" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t71" value="Debian • Nginx" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="871" y="542" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t72" value="Reverse proxy HTTPS 443" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="871" y="570" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t73" value="WAF ModSecurity / CRS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="871" y="598" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t74" value="Healthcheck / timer 60 s" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="871" y="626" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e75" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#788A99;dashed=0;endArrow=none;endFill=1;exitX=0.56;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fw" target="zone2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone3" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#E9F5F0;strokeColor=#7CB49A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1092" y="360" width="228" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="t77" value="BACKEND" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="370" width="204" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="t78" value="10.10.40.0/24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="404" width="204" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t79" value="Passerelle : 10.10.40.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="428" width="204" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="n80" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#7CB49A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1102" y="465" width="208" height="338" as="geometry" />
+        </mxCell>
+        <mxCell id="t81" value="NXL-APP-01" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="476" width="190" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t82" value="10.10.40.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="507" width="190" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t83" value="Debian • Flask / Gunicorn" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="542" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t84" value="NexaTrack • TCP 8000" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="570" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t85" value="Sessions / CSRF" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="598" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t86" value="Contrôle d’accès serveur" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="626" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t87" value="Journaux applicatifs" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1111" y="654" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e88" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#788A99;dashed=0;endArrow=none;endFill=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fw" target="zone3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone4" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#F1EDFA;strokeColor=#A89DC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1332" y="360" width="228" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="t90" value="DATABASE" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1344" y="370" width="204" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="t91" value="10.10.50.0/24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1344" y="404" width="204" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t92" value="Passerelle : 10.10.50.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1344" y="428" width="204" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="n93" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#A89DC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1342" y="465" width="208" height="338" as="geometry" />
+        </mxCell>
+        <mxCell id="t94" value="NXL-DB-01" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1351" y="476" width="190" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t95" value="10.10.50.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1351" y="507" width="190" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="t96" value="Debian • PostgreSQL" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1351" y="542" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t97" value="TCP 5432 • TLS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1351" y="570" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t98" value="Rôle applicatif restreint" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1351" y="598" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t99" value="Sauvegarde pg_dump" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1351" y="626" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e100" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#788A99;dashed=0;endArrow=none;endFill=1;exitX=0.94;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fw" target="zone4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n101" value="" style="rounded=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F3F7FA;strokeColor=#B6C7D3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="38" y="861" width="1522" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="t102" value="Principe de sécurité" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="870" width="1490" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t103" value="Tous les échanges inter-zones passent par pfSense. Les trois tiers Web occupent trois VM distinctes ; la base ne reçoit pas directement les postes." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="905" width="1490" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t104" value="Validation à terminer : accès RDP DC / PC, SSH APP / DB / MAIL à confirmer, retrait de la sortie Internet temporaire." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#A45B0B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="54" y="932" width="1490" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flows" name="02 — Flux et sécurité">
+    <mxGraphModel dx="1600" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="" style="rounded=0;arcSize=0;whiteSpace=wrap;html=0;fillColor=#16304B;strokeColor=#16304B;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1600" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="02  FLUX, ACCÈS ET PROTECTIONS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#A9D7EF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="13" width="1500" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="NEXALOG SOLUTIONS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=34;fontColor=#FFFFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="37" width="1500" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="Principaux flux documentés et contrôles  /  Échanges inter-zones filtrés par pfSense" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#D6E7F5;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1500" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="ADMINISTRATION : le bastion est le point d’accès central" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="125" width="1524" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="host" value="" style="rounded=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#EAF4F8;strokeColor=#75A8C1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="38" y="172" width="278" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="Poste administrateur" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="182" width="252" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" value="10.10.60.2 • MANAGEMENT" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="218" width="252" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t9" value="Navigateur : accès au bastion" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="242" width="252" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="guac" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#163C61;strokeColor=#163C61;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="424" y="164" width="414" height="163" as="geometry" />
+        </mxCell>
+        <mxCell id="t11" value="BASTION GUACAMOLE" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=25;fontColor=#FFFFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="438" y="174" width="386" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="t12" value="NXL-ADM-01 — 10.10.60.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#B3DFFF;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="438" y="212" width="386" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" value="Guacamole + guacd + PostgreSQL" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#FFFFFF;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="438" y="248" width="386" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="t14" value="Authentification • historique • enregistrement" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#FFFFFF;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="438" y="278" width="386" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="ssh" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#E9F5F0;strokeColor=#7CB49A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1006" y="159" width="554" height="87" as="geometry" />
+        </mxCell>
+        <mxCell id="t16" value="SSH TCP 22 — serveurs Debian" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="169" width="528" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t17" value="WEB validé ; APP / DB / MAIL à confirmer." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="205" width="528" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rdp" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#FFF4E4;strokeColor=#D9A15E;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1006" y="262" width="554" height="87" as="geometry" />
+        </mxCell>
+        <mxCell id="t19" value="RDP TCP 3389 — DC et PC (NLA)" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="272" width="528" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t20" value="DC : succès antérieur puis incident ; PC : flux à finaliser." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="308" width="528" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#16714D;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.55;entryX=0;entryY=0.55;" edge="1" parent="1" source="host" target="guac">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t22" value="HTTPS&#10;443" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#16714D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="316" y="211" width="108" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#176B9C;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="guac" target="ssh">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="915" y="205" />
+              <mxPoint x="915" y="202" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#A45B0B;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="guac" target="rdp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="286" />
+              <mxPoint x="945" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t25" value="SSH" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#176B9C;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="846" y="164" width="144" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t26" value="À VALIDER" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#A45B0B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="846" y="310" width="144" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t27" value="Le SSH de maintenance vers le bastion reste disponible ; les accès directs aux cibles doivent être contrôlés lors de la validation." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="352" width="1520" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="n28" value="" style="rounded=0;arcSize=0;whiteSpace=wrap;html=0;fillColor=#D4DEE6;strokeColor=#D4DEE6;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="385" width="1522" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="t29" value="NEXATRACK : chaîne applicative trois tiers" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="398" width="1520" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="u" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#EAF4F8;strokeColor=#75A8C1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="38" y="449" width="281" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="t31" value="Client utilisateur" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="459" width="255" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t32" value="NXL-PC-01 • 10.10.10.110" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="495" width="255" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t33" value="Navigateur" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="519" width="255" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="w" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#E9F5F0;strokeColor=#7CB49A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="449" width="275" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="t35" value="Front WAF" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="443" y="459" width="249" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t36" value="NXL-WEB-01 • 10.10.30.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="443" y="495" width="249" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t37" value="Nginx / ModSecurity" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="443" y="519" width="249" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#E9F5F0;strokeColor=#7CB49A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="816" y="449" width="275" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="t39" value="Backend" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="829" y="459" width="249" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t40" value="NXL-APP-01 • 10.10.40.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="829" y="495" width="249" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t41" value="Flask / Gunicorn" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="829" y="519" width="249" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#F1EDFA;strokeColor=#A89DC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1238" y="449" width="322" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="t43" value="Base de données" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1251" y="459" width="296" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t44" value="NXL-DB-01 • 10.10.50.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1251" y="495" width="296" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t45" value="PostgreSQL / TLS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1251" y="519" width="296" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e46" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#16714D;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.6;entryX=0;entryY=0.6;" edge="1" parent="1" source="u" target="w">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t47" value="HTTPS&#10;443" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#16714D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="319" y="454" width="111" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="e48" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#16714D;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.6;entryX=0;entryY=0.6;" edge="1" parent="1" source="w" target="a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t49" value="HTTP&#10;8000" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#16714D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="705" y="454" width="111" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="e50" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#16714D;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.6;entryX=0;entryY=0.6;" edge="1" parent="1" source="a" target="d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t51" value="PostgreSQL&#10;5432 / TLS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#16714D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1091" y="454" width="147" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="t52" value="Poste → backend / base bloqués lors des tests. WAF : XSS bloqué. TLS PostgreSQL (sslmode=require) sans validation d’identité serveur." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="578" width="1520" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="n53" value="" style="rounded=0;arcSize=0;whiteSpace=wrap;html=0;fillColor=#D4DEE6;strokeColor=#D4DEE6;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="617" width="1522" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="t54" value="SERVICES INTERNES : annuaire, messagerie et sensibilisation" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="629" width="1520" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pc" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#EAF4F8;strokeColor=#75A8C1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="38" y="687" width="278" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t56" value="Poste du domaine" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="697" width="252" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t57" value="NXL-PC-01 • USERS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="733" width="252" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t58" value="AD / DNS / Thunderbird" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="757" width="252" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="dc" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#EAF1FA;strokeColor=#8BAAC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="510" y="668" width="451" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="t60" value="NXL-DC-01 • 10.10.20.10" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="523" y="678" width="425" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t61" value="AD DS / DNS / GPO / DHCP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="523" y="714" width="425" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="mail" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=0;fillColor=#EAF1FA;strokeColor=#8BAAC9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="510" y="774" width="451" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="t63" value="NXL-MAIL-01 • 10.10.20.20" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="523" y="784" width="425" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t64" value="Postfix + Dovecot • messagerie interne" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="523" y="820" width="425" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e65" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#16714D;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.26;entryX=0;entryY=0.5;" edge="1" parent="1" source="pc" target="dc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="716" />
+              <mxPoint x="400" y="712" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t66" value="AD / DNS&#10;DNS TCP-UDP 53" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#16714D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="665" width="186" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="e67" value="" style="edgeStyle=none;rounded=0;html=0;strokeWidth=2.4;strokeColor=#16714D;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" edge="1" parent="1" source="pc" target="mail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="777" />
+              <mxPoint x="400" y="818" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t68" value="SMTP 587 STARTTLS&#10;IMAPS 993 TLS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#16714D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="823" width="180" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="aw" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#F3F7FA;strokeColor=#B6C7D3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1006" y="671" width="554" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="t70" value="Sensibilisation au phishing" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="681" width="528" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t71" value="Simulation interne via Postfix / Dovecot." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="717" width="528" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t72" value="Réception Thunderbird (mailtest2)." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="741" width="528" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t73" value="Lien HTTPS vers /sensibilisation." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="765" width="528" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t74" value="Signalement et journalisation des événements." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="789" width="528" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t75" value="Aucune collecte d’identifiants." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1019" y="813" width="528" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="n76" value="" style="rounded=0;arcSize=0;whiteSpace=wrap;html=0;fillColor=#D4DEE6;strokeColor=#D4DEE6;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="879" width="1522" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="t77" value="SUPERVISION &amp; CONTINUITÉ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="891" width="1520" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#F3F7FA;strokeColor=#B6C7D3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="38" y="934" width="492" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t79" value="WEB — supervision" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="944" width="466" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t80" value="Healthcheck HTTPS / timer systemd 60 s" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="980" width="466" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t81" value="Panne 502 puis retour OK démontré." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="1004" width="466" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="soc" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#F3F7FA;strokeColor=#B6C7D3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="554" y="934" width="492" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t83" value="ADM — mini-SOC" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="567" y="944" width="466" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t84" value="Collecte manuelle des journaux WAF / APP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="567" y="980" width="466" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t85" value="Analyse Python ; pas de SIEM temps réel." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="567" y="1004" width="466" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="backup" value="" style="rounded=1;arcSize=17;whiteSpace=wrap;html=0;fillColor=#F3F7FA;strokeColor=#B6C7D3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="934" width="490" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t87" value="DB / ADM — sauvegardes" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#16304B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1083" y="944" width="464" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t88" value="Dumps PostgreSQL + SHA256 ; copie sur ADM" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1083" y="980" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t89" value="Restauration NexaTrack et Guacamole testée." style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#142B3F;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1083" y="1004" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t90" value="Vert : opérationnel documenté  /  Bleu : administration (validation partielle signalée)  /  Orange pointillé : connexion à finaliser" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#486174;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="38" y="1060" width="1520" height="25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
