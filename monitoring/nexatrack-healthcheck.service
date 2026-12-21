@@ -1,0 +1,6 @@
+[Unit]
+Description=Supervision de NexaTrack
+[Service]
+Type=oneshot
+User=www-data
+ExecStart=/usr/local/bin/nexatrack-healthcheck
