@@ -161,6 +161,12 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
 </html>
 """
 
+@app.route("/sensibilisation", methods=["GET", "POST"])
+def sensibilisation():
+    submitted = request.method == "POST"
+    app.logger.warning("AWARENESS_%s user_id=%s", "REPORTED" if submitted else "PAGE_VIEW", session.get("uid"))
+    return render_template_string("""<!DOCTYPE html><html lang="fr"><meta charset="UTF-8"><title>Sensibilisation Nexalog</title><body style="background:#f1f5f9;font-family:Arial;color:#10263d"><header style="background:#10263d;color:white;padding:25px;font-size:26px">NexaTrack | Nexalog Solutions</header><main style="background:white;max-width:650px;margin:60px auto;padding:30px;border-radius:12px"><h1>Exercice de sensibilisation au phishing</h1>{% if submitted %}<h2>Message signale avec succes</h2><p>Bravo ! Restez vigilant face aux messages suspects.</p>{% else %}<p>Vous participez a un exercice interne de sensibilisation.</p><h2>Les signaux d alerte</h2><ul><li>Expediteur inhabituel</li><li>Lien suspect</li><li>Demande urgente</li></ul><form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><button style="background:#0879a4;color:white;padding:15px;border:0;border-radius:6px;cursor:pointer">Signaler le message suspect</button></form>{% endif %}<p>Aucune donnee personnelle ni mot de passe ne sera collecte.</p><a href="/">Retour au tableau de bord</a></main></body></html>""", submitted=submitted)
+
 @app.route("/health")
 def health():
     try:
