@@ -1,4 +1,4 @@
-﻿.env
+.env
 .env.*
 *.key
 *.pem
@@ -9,3 +9,13 @@ __pycache__/
 .venv/
 *.log
 *.deb
+
+# Sauvegardes, traces, secrets et environnement d'audit
+*.p12
+*.dump
+*.backup
+*.sql.gz
+.venv-audit/
+backups/
+recordings/
+soc/logs/
