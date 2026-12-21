@@ -141,8 +141,10 @@ Une [charte informatique autonome](docs/gouvernance/charte-informatique.md) a é
 | --- | --- |
 | Réalisé | Segmentation, AD et GPO, messagerie, stack Web/WAF, remédiation applicative, tests de sécurité, sensibilisation, supervision, sauvegarde et restauration des bases, charte |
 | Partiellement validé | Bastion Guacamole : SSH WEB fonctionnel et RDP DC antérieurement fonctionnel ; autres connexions et incident RDP à valider |
-| À terminer | Audit AD PingCastle avant/après exigé par le brief ; retrait de l'accès Internet temporaire ; vérification finale du filtrage et des accès directs ; analyse automatisée de code et dépendances à documenter si réalisée |
+| À terminer | Audit AD PingCastle avant/après exigé par le brief ; retrait de l'accès Internet temporaire ; vérification finale du filtrage et des accès directs ; analyse automatisée du code et des dépendances à exécuter |
 | Améliorations | Vérification de l'identité PostgreSQL, TLS entre front et backend, PKI adaptée, centralisation continue des journaux, sauvegarde hors hôte et tests de restauration complète |
+
+Une [revue manuelle de sécurité du code](docs/securite/revue-code.md) complète ces résultats : vérification syntaxique Python, contrôles identifiés, points d'amélioration et procédure d'analyse Bandit / pip-audit à réaliser. Les scans automatisés n'ont pas encore été exécutés.
 
 ## Structure du dépôt
 
@@ -159,7 +161,8 @@ nexalog-devcyber/
 │   │   ├── nexalog.drawio
 │   │   ├── nexalog-architecture.svg
 │   │   └── nexalog-flux.svg
-│   └── gouvernance/charte-informatique.md
+│   ├── gouvernance/charte-informatique.md
+│   └── securite/revue-code.md
 ├── infrastructure/
 │   ├── nginx/nexatrack.conf
 │   ├── nftables/nftables-{30,40,50}.conf
@@ -248,7 +251,7 @@ Le script affiche les compteurs et signale les refus / blocages détectés. Aucu
 
 ## Hygiène du dépôt public
 
-Ne publier ni mots de passe, ni clés privées, ni fichiers d'environnement secrets, ni dumps de bases, ni exports de comptes ou journaux, ni enregistrements de sessions. Seuls des exemples de configuration, des données fictives non sensibles, du code et la documentation du laboratoire sont destinés à ce dépôt.
+Ne publier ni mots de passe, ni clés privées, ni fichiers d'environnement secrets, ni dumps de bases, ni exports de comptes ou journaux, ni enregistrements de sessions. Seuls des exemples de configuration, des données fictives non sensibles, du code et la documentation du laboratoire sont destinés à ce dépôt. Le fichier `.gitignore` limite les ajouts accidentels, mais ne retire pas les fichiers déjà suivis ni les secrets de l'historique Git.
 
 ## Auteur
 
