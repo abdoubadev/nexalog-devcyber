@@ -15,7 +15,7 @@ Nexalog Solutions est une PME logistique fictive de 100 collaborateurs. Ce proje
 
 Le projet associe infrastructure virtualisée, administration système et réseau, gestion des identités, développement sécurisé, audit, qualification logicielle, supervision, sensibilisation et continuité d'activité.
 
-> **Périmètre pédagogique :** machines, comptes et données fictifs, sous contrôle de l'apprenant. Aucun test offensif ne doit viser Internet, une organisation réelle ou un système non autorisé. Les résultats décrivent les essais effectués dans ce laboratoire, pas une certification de conformité ni une aptitude à la production. État de la documentation : 21 décembre 2026.
+> **Périmètre pédagogique :** machines, comptes et données fictifs, sous contrôle de l'apprenant. Aucun test offensif ne doit viser Internet, une organisation réelle ou un système non autorisé. Les résultats décrivent les essais effectués dans ce laboratoire, pas une certification de conformité ni une aptitude à la production. État de la documentation : 22 décembre 2026.
 
 ## Architecture logique
 
@@ -23,7 +23,7 @@ Le projet associe infrastructure virtualisée, administration système et résea
 
 ![Flux réseau, administration, application et supervision](docs/architecture/nexalog-flux.svg)
 
-[Source modifiable Draw.io](docs/architecture/nexalog.drawio) — deux onglets : architecture réseau et flux de sécurité. Les aperçus vectoriels représentent le même modèle. Les flux dont la validation reste à terminer sont indiqués en orange ou explicitement signalés.
+[Source modifiable Draw.io](docs/architecture/nexalog.drawio) — deux onglets : architecture réseau et flux de sécurité. Version 1.0 du 22 décembre 2026 : les aperçus vectoriels et le fichier Draw.io représentent le même modèle, avec les six connexions Guacamole validées (deux RDP et quatre SSH).
 
 ### Plan d'adressage
 
@@ -48,10 +48,23 @@ Domaine : `nexalog.test`. Sept VM internes et une VM pfSense, sur VMware Worksta
 | Poste utilisateur → MAIL | SMTP 587 STARTTLS / IMAPS 993 | Envoi authentifié et réception chiffrée |
 | Poste utilisateur → DC | AD / DNS | Gestion du domaine et résolution interne |
 | PC administrateur → ADM | HTTPS 443 / SSH 22 | Guacamole et maintenance SSH par clé |
-| Guacamole → Debian | SSH 22 | WEB testé ; APP, DB et MAIL à confirmer dans Guacamole |
-| Guacamole → Windows | RDP 3389 / NLA | DC : succès initial, incident d'authentification ultérieur ; PC : validation à terminer |
+| Guacamole → Debian | SSH 22 | WEB, APP, DB et MAIL : connexions SSH réussies via Guacamole |
+| Guacamole → Windows | RDP 3389 / NLA | DC et PC : connexions RDP réussies après remédiation |
 
-Le filtrage suit le principe de moindre privilège. Les essais depuis NXL-PC-01 ont notamment montré que le backend et la base n'étaient pas directement joignables. Le WAN existe dans la maquette : une autorisation HTTPS temporaire accordée au poste utilisateur pendant le déploiement doit être retirée avant la validation finale de l'isolement.
+Le filtrage suit le principe de moindre privilège. Les essais depuis NXL-PC-01 ont notamment montré que le backend et la base n'étaient pas directement joignables. Le WAN VMware NAT est conservé. L'accès Internet de NXL-PC-01, initialement ouvert pour préparer les composants, est maintenu par choix pour simuler un poste d'entreprise. Il passe par le filtrage pfSense ; le laboratoire reste segmenté, mais n'est pas entièrement hors ligne. Le brief exige un laboratoire isolé : ce choix et le contrôle final de l'absence d'exposition des services internes doivent être justifiés. Aucun pentest ni exercice de phishing ne vise des systèmes externes.
+
+### Bastion Guacamole : validation des accès
+
+| Cible | Adresse | Protocole | Résultat |
+| --- | --- | --- | --- |
+| NXL-PC-01 | 10.10.10.110 | RDP 3389 / NLA | Connexion réussie |
+| NXL-DC-01 | 10.10.20.10 | RDP 3389 / NLA | Connexion réussie |
+| NXL-WEB-01 | 10.10.30.10 | SSH 22 | Connexion réussie |
+| NXL-APP-01 | 10.10.40.10 | SSH 22 | Connexion réussie |
+| NXL-DB-01 | 10.10.50.10 | SSH 22 | Connexion réussie |
+| NXL-MAIL-01 | 10.10.20.20 | SSH 22 | Connexion réussie |
+
+Le diagnostic du poste Windows a isolé un flux absent dans la chaîne `forward` de nftables sur ADM. Deux règles ciblées pour le trafic RDP de guacd vers le poste et son retour établi ont été ajoutées et sauvegardées dans la configuration persistante. Le test TCP 3389 est passé d'inaccessible à accessible, puis l'ouverture du bureau Windows a été confirmée. Pour le DC, le flux TCP était déjà accessible ; la connexion a réussi après modification du mot de passe AD. NLA et le contrôle du certificat restent configurés. Les six connexions sont confirmées individuellement ; leur usage simultané, la relecture des enregistrements et le renouvellement de la sauvegarde Guacamole restent des contrôles distincts.
 
 ## Technologies et compétences
 
@@ -140,11 +153,11 @@ Une [charte informatique autonome](docs/gouvernance/charte-informatique.md) a é
 | État | Périmètre |
 | --- | --- |
 | Réalisé | Segmentation, AD et GPO, messagerie, stack Web/WAF, remédiation applicative, tests de sécurité, sensibilisation, supervision, sauvegarde et restauration des bases, charte |
-| Partiellement validé | Bastion Guacamole : SSH WEB fonctionnel et RDP DC antérieurement fonctionnel ; autres connexions et incident RDP à valider |
-| À terminer | Audit AD PingCastle avant/après exigé par le brief ; retrait de l'accès Internet temporaire ; vérification finale du filtrage et des accès directs ; analyse automatisée du code et des dépendances à exécuter |
+| Réalisé | Bastion Guacamole : 6/6 connexions individuelles fonctionnelles (2 RDP et 4 SSH), incidents RDP corrigés |
+| À terminer | Audit AD PingCastle avant/après exigé par le brief ; contrôle final du filtrage et des accès directs, justification du maintien d'Internet sur NXL-PC-01 ; qualification des accès simultanés et relecture des enregistrements Guacamole ; renouvellement de sa sauvegarde ; analyse Bandit complète et nouveau scan SCA après correctif/déploiement |
 | Améliorations | Vérification de l'identité PostgreSQL, TLS entre front et backend, PKI adaptée, centralisation continue des journaux, sauvegarde hors hôte et tests de restauration complète |
 
-Une [revue manuelle de sécurité du code](docs/securite/revue-code.md) complète ces résultats : vérification syntaxique Python, contrôles identifiés, points d'amélioration et procédure d'analyse Bandit / pip-audit à réaliser. Les scans automatisés n'ont pas encore été exécutés.
+Une [revue manuelle de sécurité du code](docs/securite/revue-code.md) complète ces résultats : vérification syntaxique Python, contrôles identifiés, points d'amélioration et procédure d'analyse Bandit / pip-audit. Un contrôle SCA initial a signalé un avis sur Flask 3.1.1 ; la version 3.1.3 est désormais déclarée dans le dépôt. Le nouveau scan, la vérification du déploiement réel, les tests de non-régression après mise à jour et l'exploitation des résultats Bandit restent à documenter.
 
 ## Structure du dépôt
 
